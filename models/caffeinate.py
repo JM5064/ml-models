@@ -45,7 +45,7 @@ def play_sound(frequency, duration):
 
 def play_scale(iterations):
     loop = [440, 493.88, 554.37, 587.33, 659.25, 587.33, 554.37, 493.88]
-    
+
     for _ in range(iterations):
         for frequency in loop:
             play_sound(frequency=frequency, duration=0.1)
@@ -71,7 +71,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="hello there")
 
     parser.add_argument("path", type=str, help="Path to python file to run")
-    parser.add_argument("-a", '--alarm', type=bool, help="Run in alarm mode")
+    parser.add_argument("-a", '--alarm', type=bool, default=False, help="Run in alarm mode")
     parser.add_argument("-m", type=bool, default=True, help="Declares whether to run python process as module")
 
     args = parser.parse_args()
