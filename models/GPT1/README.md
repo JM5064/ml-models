@@ -2,7 +2,7 @@
 
 PyTorch implementations of [Attention Is All You Need](https://arxiv.org/pdf/1706.03762) and [Improving Language Understanding by Generative Pre-Training](https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf)
 
-The architecture of Attention Is All You Need can be found in [Optimus Prime](GPT1/model/optimus_prime/) and the architecture of GPT-1 in [Bumblebee](GPT1/model/bumblebee/)
+The architecture of Attention Is All You Need can be found in [Optimus Prime](model/optimus_prime/) and the architecture of GPT-1 in [Bumblebee](model/bumblebee/)
 
 Implementation details were kept as similar to those in Attention Is All You Need as possible:
 
