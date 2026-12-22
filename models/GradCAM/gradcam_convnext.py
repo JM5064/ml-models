@@ -7,20 +7,20 @@ from torchvision.transforms import v2
 
 from models.ConvNeXt.convnext import ConvNeXt
 from .gradcam import GradCAM
+from models.utils import DEVICE
 
 import argparse
 
 
-def load_model(model_path, device, num_classes):
-    print("Using device", device)
-
+def load_model(model_path, num_classes):
     model = ConvNeXt(layer_distribution=[3,3,9,3], num_classes=num_classes)
 
-    checkpoint = torch.load(model_path, map_location=device, weights_only=True)
+    checkpoint = torch.load(model_path, map_location=DEVICE, weights_only=True)
 
     model.load_state_dict(checkpoint['state_dict'])
 
     model.eval()
+    model.to(DEVICE)
 
     return model
 
@@ -41,6 +41,7 @@ def run_gradcam(test_path, gradcam, transform, start_class=0):
 
             image = Image.open(image_path)
             input_tensor = transform(image).unsqueeze(0)
+            input_tensor = input_tensor.to(DEVICE)
             input_tensor.requires_grad = True
 
             vis = gradcam(input_tensor, class_label, image)
@@ -52,7 +53,6 @@ def run_gradcam(test_path, gradcam, transform, start_class=0):
 
 if __name__ == "__main__":
     model_path = "models/ConvNeXt/runs/best.pt"
-    device = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
     num_classes = 257
     test_path = "datasets/Caltech-256/Caltech-256/test"
 
@@ -68,7 +68,7 @@ if __name__ == "__main__":
                             std=[0.229, 0.224, 0.225]),
     ])
 
-    model = load_model(model_path, device, num_classes)
+    model = load_model(model_path, num_classes)
     gradcam = GradCAM(model)
 
     run_gradcam(test_path, gradcam, transform, start_class=start_class)

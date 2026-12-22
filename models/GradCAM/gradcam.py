@@ -66,7 +66,7 @@ class GradCAM(nn.Module):
 
         alphas = torch.mean(self.gradients[0], dim=(1, 2))
 
-        heatmap = torch.zeros((h, w))
+        heatmap = torch.zeros((h, w), device=self.activations.device)
         for k in range(num_filters):
             heatmap += alphas[k] * self.activations[0][k]
 
@@ -108,5 +108,3 @@ class GradCAM(nn.Module):
         overlay = cv2.addWeighted(image_bgr, 1 - alpha, heatmap, alpha, 0)
 
         return overlay
-
-
